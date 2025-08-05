@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=My+Soul&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Livvic:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,900&family=My+Soul&display=swap');
+
+.constellation-bg {
+  margin: 0;
+  margin-top: 2rem;
+  padding: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(180deg, #190A3B, #7B4B6B);
+  color: white;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Add scattered stars */
+.constellation-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 200px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 300px 20px, #fff, transparent),
+    radial-gradient(1px 1px at 350px 90px, #fff, transparent),
+    radial-gradient(1px 1px at 400px 40px, #fff, transparent),
+    radial-gradient(2px 2px at 450px 70px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 500px 100px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.constellation-title {
+  font-size: 7.5rem;
+  font-family: "My Soul", cursive;
+  margin-bottom: 1rem;
+  margin-left: 8rem;
+  text-align: left;
+  margin-top: 0rem;
+  z-index: 3;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-bg {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2.5rem;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 0 auto 1rem auto;
+  z-index: 3;
+  position: relative;
+}
+
+.nav {
+  display: flex;
+  gap: 10rem; /* space between buttons */
+  z-index: 3;
+}
+
+.nav button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.3rem;
+  font-family: "Livvic", sans-serif;
+  padding: 0.5rem 0.5rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.nav button:hover {
+  color: #ffd6ff; /* highlight text color on hover */
+  background: transparent;
+}
+
+.nav button.active {
+  color: #ffd6ff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-glow {
+  color: #ffd6ff !important;
+}
+
+/* Main content layout */
+.constellation-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  padding: 2rem 3rem;
+  position: relative;
+  z-index: 2;
+  min-height: 60vh;
+  transform: translateY(-25rem); /* Move up/down - negative moves up */
+  margin-right: 50rem;
+}
+
+.constellation-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* width: 100%; */
+  height: 100%;
+  position: relative;
+}
+
+.constellation-svg {
+  max-width: 200rem;         /* controls the largest width */
+  width: 100%;              /* responsive */
+  height: auto;
+  transform-origin: center center;
+  position: relative;
+  transform: translateX(35rem) translateY(36rem) scale(2.5); /* Adjust to your needs */
+  opacity: 1;
+}
+
+
+/* Make sure SVG also rotates around its center */
+.constellation-svg svg {
+  width: 100% !important;
+  height: auto !important;
+  /* max-height: 80vh; */
+  transform-origin: center center; /* Ensure SVG itself is also centered */
+}
+
+.constellation-svg.active {
+  opacity: 1;
+  z-index: 5;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .constellation-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 0 1rem;
+    transform: translateY(0); /* Reset positioning on mobile */
+    margin-right: 0;
+  }
+  
+  .nav {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .constellation-title {
+    font-size: 3rem;
+    margin-left: 0;
+    text-align: center;
+  }
+  
+  .constellation-svg {
+    max-width: 100%;
+    transform: scale(0.9); /* Simpler transform for mobile */
+  }
+
+}
+
+  .mythology-button {
+    position: absolute;
+    bottom: 25%;
+    right: 25.5%;
+    cursor: pointer;
+    z-index: 6;
+    width: 13%;
+    background: #36235a;
+    font-family: livvic, sans-serif;
+    font-style: italic;
+    text-decoration: underline;
+    border-radius: 0;
+    color: white;
+    font-weight: 250;  
+  }
+
+  .mythology-button:hover {
+    background: #4a2f7c;
+    color: white;
+    font-size: 15px;
+    border-color: #4a2f7c;
+  }
+
+  .btn-modal {
+    padding: 10px 20px;
+    display: block;
+    margin: 100px auto 0;
+    font-size: 18px;
+}
+
+.modal, .overlay {
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.overlay {
+    background: rgba(23, 23, 23, 0.8);
+    color: rgba(23, 23, 23, 0.8);
+}
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1.4;
+    background: #181C25;
+    padding: 0;
+    border-radius: 3px;
+    width: 63vw;
+    height: 65vh;
+    opacity: 1;
+    z-index: 6
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 7px;
+    cursor: pointer;
+}

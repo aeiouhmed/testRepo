@@ -1,0 +1,66 @@
+.loading-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.loading-title {
+  animation: starGlow 3s infinite;
+  font-size: 6vw;
+  margin: 0;
+  font-family: "My Soul", cursive;
+  z-index: 2; /* Ensure it's above the wheel */
+  position: absolute;
+    top: 58%;
+    left: 40%;
+}
+
+.loading-stars-glow {
+animation: starGlow 3s infinite;
+}
+
+@keyframes starGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0px #fff) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 10px #fff) brightness(1.2);
+  }
+  100% {
+    filter: drop-shadow(0 0 0px #fff) brightness(1);
+  }
+}
+
+
+.loading-andromeda, .loading-cannis-major, .loading-ursa-major, .loading-orion, .loading-cassiopeia {
+  position: absolute;
+      filter: drop-shadow(0 0 12px #fff) brightness(1.5);
+    bottom: 48%;
+    left: 39%;
+  height: 16vw;
+  width: auto;
+  opacity: 0;
+  z-index: 2; /* Ensure it's above the wheel */
+}
+
+.loading-cannis-major {
+    left: 44%;
+}
+
+.loading-cassiopeia {
+    left: 38%;
+}
+
+.loading-orion {
+    left: 40%;
+}
+
+.loading-ursa-major {
+    height: 20vw;
+    bottom: 46%;
+    left: 34%;
+}
